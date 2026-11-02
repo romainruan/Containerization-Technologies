@@ -1,0 +1,36 @@
+# Minimal non-negotiable exclusions supplied for safety.
+.git
+.env
+.env.*
+secrets
+.docker-auth
+.gh-auth
+
+# STUDENT-TASK(TD02): complete the context policy. Exclude GitHub metadata,
+# evidence/submission packs, local environments, caches, logs, backups and
+# tests that are not required by the runtime image. Prove the effective
+# context instead of treating this comment as evidence.
+
+# GitHub metadata
+.github
+.gitignore
+
+# Evidence / submission packs
+evidence
+*.zip
+*.tar.gz
+
+# Local environments
+.venv
+venv
+
+# Caches
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+
+# Logs and backups
+*.log
+*.bak
+*~
