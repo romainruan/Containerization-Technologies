@@ -11,21 +11,9 @@ ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
 WORKDIR /build
 COPY requirements.txt ./
 
-# STUDENT-TASK(TD02): install the hash-locked dependencies into an artifact
-# that can be copied into a minimal runtime stage. Do not copy application
-# source before this dependency step.
 
 RUN pip install --require-hashes --prefix=/install -r requirements.txt
 
-# STUDENT-TASK(TD02): add a separate runtime stage that:
-# - consumes the same locked PYTHON_IMAGE argument;
-# - accepts APP_VERSION, GIT_SHA and SOURCE_URL build arguments;
-# - records OCI version, source and full Git revision labels;
-# - copies only the dependency artifact and required application files;
-# - creates and selects UID/GID 10001;
-# - exposes port 8000 and documents SIGTERM behavior;
-# - starts Gunicorn as the exec-form PID 1 command;
-# - implements a bounded liveness health check.
 
 FROM ${PYTHON_IMAGE} AS runtime
 
@@ -36,6 +24,8 @@ LABEL org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.source="${SOURCE_URL}" \
       org.opencontainers.image.revision="${GIT_SHA}"
 
+ENV GIT_SHA="${GIT_SHA}" \
+    APP_VERSION="${APP_VERSION}"
 RUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 app
 
 COPY --from=builder /install /usr/local
@@ -51,5 +41,3 @@ HEALTHCHECK --interval=30s --timeout=3s \
   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
 
 CMD ["gunicorn", "-c", "gunicorn.conf.py", "wsgi:application"]
-
-# This builder-only scaffold is intentionally not a runnable submission.
