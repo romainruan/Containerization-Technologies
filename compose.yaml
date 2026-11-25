@@ -10,9 +10,23 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-delivery}
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
     volumes:
-      # Course-owned schema input. This is not the persistent data mount;
-      # students add that separate named volume in TD04.
-      - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro   # déjà là
+      - td03-postgres-data:/var/lib/postgresql/data
+      - td03-db-secret:/run/secrets:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    stop_grace_period: 30s
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    # Course-owned schema input. This is not the persistent data mount;
+    # students add that separate named volume in TD04.
     # STUDENT-TASK(TD04): define the protected secret mount, persistent named
     # volume, private data network, dependency-backed health check, restart
     # behavior, shutdown budget and measurable resource controls. Retain the
@@ -38,6 +52,25 @@ services:
     # shutdown budget and resource controls.
     # STUDENT-TASK(TD05): after reliable operation passes, prove the non-root,
     # read-only, capability, privilege and temporary-filesystem controls.
+    volumes:
+      - td03-db-secret:/run/secrets:ro
+    networks: [edge, data]
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
 
   proxy:
     image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
@@ -48,7 +81,34 @@ services:
     # STUDENT-TASK(TD04): add API readiness dependency, the edge network,
     # proxy health, restart behavior, shutdown budget and resource controls.
     # STUDENT-TASK(TD05): apply and test the proxy least-privilege controls.
+    networks: [edge]
+    depends_on:
+      delivery-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/nginx-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    stop_grace_period: 10s
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 100
 
 # STUDENT-TASK(TD04): declare isolated edge/data networks, the named database
 # volume and the file-backed Compose secret. The database and API must never
 # receive host port publications.
+networks:
+  edge: {}
+  data:
+    internal: true
+
+volumes:
+  td03-postgres-data:
+    external: true
+    name: td03-postgres-data
+  td03-db-secret:
+    external: true
+    name: td03-db-secret
