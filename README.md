@@ -1,10 +1,14 @@
 # Your Docker project starter
 
 Application code, tests and version locks are supplied inputs. This checkout
-contains the Docker delivery work for TD1–TD5 and the local TD6 release
-runbooks/workflow. TD6 promotion still requires a successful GitHub Actions
-publication, registry access and an independent reviewer; see
-`evidence/TD06/BLOCKED.md` for the observed external gate.
+contains the Docker delivery work for TD1–TD5 and the TD6 release runbooks.
+GitHub Actions has published candidate D for source
+`5d1972a0fdf0bde9fce976f039980a9dc07ec743`
+([successful run](https://github.com/romainruan/Containerization-Technologies/actions/runs/45808168314)).
+TD6 production promotion is not complete: local GHCR read access, independent
+approval naming D and P, live deployment checks, and a verified rollback are
+still pending. See
+`evidence/TD06/OBSERVATIONS.md` for the current gate status.
 
 ## Start
 
@@ -16,10 +20,11 @@ merely to bypass a failure.
 
 ## What you complete
 
-- TD1–TD5: definitions, runtime checks and observations are in the repository.
-- TD6: workflow and exact-digest deployment/rollback scripts are implemented;
-  external release, approval and rollback evidence is incomplete while GHCR
-  publication is blocked.
+- TD1–TD5: definitions and runtime checks are implemented. Their local
+  observations are under the Git-ignored `evidence/` folder; submit those files
+  through the course's required hand-in method.
+- TD6: the workflow has published and scanned candidate D; approval,
+  deployment, regression and rollback evidence remain incomplete.
 
 The supplied API exposes /healthz, /readyz, /version and /items. Read the app and
 tests for the request/response contract. Keep actual outputs and a plain-language
