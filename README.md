@@ -5,9 +5,8 @@ contains the Docker delivery work for TD1–TD5 and the TD6 release runbooks.
 GitHub Actions has published candidate D for source
 `5d1972a0fdf0bde9fce976f039980a9dc07ec743`
 ([successful run](https://github.com/romainruan/Containerization-Technologies/actions/runs/45808168314)).
-TD6 production promotion is not complete: local GHCR read access, independent
-approval naming D and P, live deployment checks, and a verified rollback are
-still pending. See
+TD6 production promotion is not complete: independent approval naming D and P,
+live deployment checks, and a verified rollback are still pending. See
 `evidence/TD06/OBSERVATIONS.md` for the current gate status.
 
 ## Start
