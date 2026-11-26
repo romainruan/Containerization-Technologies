@@ -8,11 +8,11 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-delivery}
       POSTGRES_USER: ${POSTGRES_USER:-delivery}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
     volumes:
       - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro   # déjà là
       - td03-postgres-data:/var/lib/postgresql/data
-      - td03-db-secret:/run/secrets:ro
+      - docker-delivery_course-secret:/run/secrets:ro
     networks: [data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -25,12 +25,9 @@ services:
     mem_limit: 512m
     cpus: 1.0
     pids_limit: 200
-    # Course-owned schema input. This is not the persistent data mount;
-    # students add that separate named volume in TD04.
-    # STUDENT-TASK(TD04): define the protected secret mount, persistent named
-    # volume, private data network, dependency-backed health check, restart
-    # behavior, shutdown budget and measurable resource controls. Retain the
-    # supplied narrow initialization mount and prove it from a new course volume.
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+      - /var/run/postgresql:rw,nosuid,nodev,size=16m
 
   delivery-api:
     image: "${DELIVERY_API_IMAGE:?Set DELIVERY_API_IMAGE in .env}"
@@ -46,14 +43,9 @@ services:
       DATABASE_PORT: "5432"
       POSTGRES_DB: ${POSTGRES_DB:-delivery}
       POSTGRES_USER: ${POSTGRES_USER:-delivery}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
-    # STUDENT-TASK(TD04): add the secret, dependency readiness, edge/data
-    # networks, internal-only port contract, health check, restart behavior,
-    # shutdown budget and resource controls.
-    # STUDENT-TASK(TD05): after reliable operation passes, prove the non-root,
-    # read-only, capability, privilege and temporary-filesystem controls.
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
     volumes:
-      - td03-db-secret:/run/secrets:ro
+      - docker-delivery_course-secret:/run/secrets:ro
     networks: [edge, data]
     expose:
       - "8000"
@@ -71,6 +63,16 @@ services:
     mem_limit: 256m
     cpus: 0.5
     pids_limit: 100
+    user: "10001:10001"
+    group_add:
+      - "20001"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
 
   proxy:
     image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
@@ -78,9 +80,6 @@ services:
       - "127.0.0.1:${COURSE_HTTP_PORT:-8080}:8080"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-    # STUDENT-TASK(TD04): add API readiness dependency, the edge network,
-    # proxy health, restart behavior, shutdown budget and resource controls.
-    # STUDENT-TASK(TD05): apply and test the proxy least-privilege controls.
     networks: [edge]
     depends_on:
       delivery-api:
@@ -96,10 +95,16 @@ services:
     mem_limit: 128m
     cpus: 0.25
     pids_limit: 100
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+      - /var/cache/nginx:rw,noexec,nosuid,nodev,size=32m,uid=101,gid=101,mode=0750
+      - /var/run:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0755
 
-# STUDENT-TASK(TD04): declare isolated edge/data networks, the named database
-# volume and the file-backed Compose secret. The database and API must never
-# receive host port publications.
 networks:
   edge: {}
   data:
@@ -109,6 +114,6 @@ volumes:
   td03-postgres-data:
     external: true
     name: td03-postgres-data
-  td03-db-secret:
+  docker-delivery_course-secret:
     external: true
-    name: td03-db-secret
+    name: docker-delivery_course-secret
