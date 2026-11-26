@@ -9,7 +9,8 @@ for volume in td03-postgres-data docker-delivery_course-secret; do
   if docker volume inspect "$volume" >/dev/null 2>&1; then
     continue
   fi
-  docker volume create "$volume" >/dev/null
+  docker volume create --label course.lab=TD03 \
+    --label course.environment=course-lab "$volume" >/dev/null
 done
 
 test -s secrets/postgres_password

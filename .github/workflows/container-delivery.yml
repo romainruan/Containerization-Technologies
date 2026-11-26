@@ -94,7 +94,7 @@ jobs:
           image_id="$(docker inspect --format '{{.Id}}' "$mutable")"
           digest="$(docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$image_id" | grep -F "$registry@" | sed 's|.*@||' | head -n1)"
           candidate="${registry}@${digest}"
-          test "$digest" =~ ^sha256:[a-f0-9]{64}$
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
           printf 'image=%s\ngit_sha=%s\nsource_url=https://github.com/%s\n' \
             "$candidate" "$GITHUB_SHA" "$GITHUB_REPOSITORY" > release.env
       - name: Export, SBOM and fixed High/Critical scan

@@ -49,6 +49,14 @@ if payload.get("name") != expected:
     raise SystemExit(f"persistence mismatch: expected {expected!r}, observed {payload!r}")
 PY
 
+docker exec -i "$postgres_id" psql -U delivery -d delivery \
+  -v item_id="$item_id" -v item_name="$item_name" <<'SQL'
+DELETE FROM items WHERE id = :'item_id'::bigint AND name = :'item_name';
+SQL
+status="$(curl --silent --show-error --max-time 5 --output /dev/null --write-out '%{http_code}' \
+  "http://127.0.0.1:${COURSE_HTTP_PORT:-8080}/api/items/$item_id")"
+[[ "$status" == 404 ]]
+
 bash scripts/smoke.sh
 
 echo "PASS: regression succeeded for isolation, proxy, health, CRUD persistence, and immutable release"

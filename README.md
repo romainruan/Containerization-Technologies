@@ -1,8 +1,10 @@
 # Your Docker project starter
 
-Application code, tests and version locks are supplied inputs. You implement the
-Docker delivery definitions across TD1–TD6. STUDENT-TASK markers and scripts that
-exit 64 mean work remains; the initial scaffold is deliberately not deployable.
+Application code, tests and version locks are supplied inputs. This checkout
+contains the Docker delivery work for TD1–TD5 and the local TD6 release
+runbooks/workflow. TD6 promotion still requires a successful GitHub Actions
+publication, registry access and an independent reviewer; see
+`evidence/TD06/BLOCKED.md` for the observed external gate.
 
 ## Start
 
@@ -14,12 +16,10 @@ merely to bypass a failure.
 
 ## What you complete
 
-- TD1: your repeatable container run file and real lifecycle observations.
-- TD2: Dockerfile and .dockerignore; build, test and publish your API image.
-- TD3: private connectivity, file secret, persistent data and a verified restore.
-- TD4: Compose and proxy configuration; your diagnosis of an observed fault.
-- TD5: hardening controls, allowed/denied checks and vulnerability triage.
-- TD6: CI, exact-digest deployment and rollback, backed by your own observations.
+- TD1–TD5: definitions, runtime checks and observations are in the repository.
+- TD6: workflow and exact-digest deployment/rollback scripts are implemented;
+  external release, approval and rollback evidence is incomplete while GHCR
+  publication is blocked.
 
 The supplied API exposes /healthz, /readyz, /version and /items. Read the app and
 tests for the request/response contract. Keep actual outputs and a plain-language

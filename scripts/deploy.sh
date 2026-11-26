@@ -5,10 +5,16 @@ cd "$(dirname "$0")/.."
 . scripts/course-env.sh
 
 state_dir="deploy/state"
-mkdir -p "$state_dir"
 
 valid_digest() {
   [[ "$1" =~ ^ghcr\.io/[a-z0-9][a-z0-9._/-]*@sha256:[a-f0-9]{64}$ ]]
+}
+
+write_state() {
+  local destination="$1" value="$2" temporary
+  temporary="$(mktemp "$state_dir/.state.XXXXXX")"
+  printf '%s\n' "$value" >"$temporary"
+  mv -f "$temporary" "$destination"
 }
 
 recover() {
@@ -17,8 +23,16 @@ recover() {
     docker pull "$previous" >/dev/null
     DELIVERY_API_IMAGE="$previous" docker compose -p docker-delivery \
       up --detach --no-build --force-recreate --wait --wait-timeout 120 delivery-api >/dev/null
+    active="$(docker inspect --format '{{.Config.Image}}' "$(docker compose -p docker-delivery ps -q delivery-api)")"
+    if [[ "$active" != "$previous" ]]; then
+      echo "ERROR: recovery did not activate P; pending marker retained" >&2
+      return 1
+    fi
+    rm -f "$state_dir/pending-operation"
+    return 0
   fi
-  rm -f "$state_dir/pending-operation"
+  echo "ERROR: recovery target unavailable; pending marker retained" >&2
+  return 1
 }
 
 if [[ "${1:-}" == "--initialize" ]]; then
@@ -26,8 +40,11 @@ if [[ "${1:-}" == "--initialize" ]]; then
   [[ "$#" -eq 1 ]] || { echo "ERROR: --initialize accepts exactly one immutable digest" >&2; exit 2; }
   previous="$1"
   valid_digest "$previous" || { echo "ERROR: initialize requires ghcr.io/*@sha256:<64 hex>" >&2; exit 2; }
+  mkdir -p "$state_dir"
   test ! -e "$state_dir/current-image" || { echo "ERROR: release state already initialized" >&2; exit 1; }
 
+  printf 'operation=initialize\nimage=%s\nstarted_at_utc=%s\n' \
+    "$previous" "$(date -u +%FT%TZ)" >"$state_dir/pending-operation"
   docker pull "$previous"
   DELIVERY_API_IMAGE="$previous" docker compose -p docker-delivery \
     up --detach --no-build --force-recreate --wait --wait-timeout 120 delivery-api
@@ -36,8 +53,8 @@ if [[ "${1:-}" == "--initialize" ]]; then
   [[ "$revision" =~ ^[a-f0-9]{40}$ ]] || { echo "ERROR: P lacks a full OCI revision" >&2; exit 1; }
   EXPECTED_GIT_SHA="$revision" DELIVERY_API_IMAGE="$previous" bash scripts/smoke.sh
 
-  printf '%s\n' "$previous" >"$state_dir/previous-image"
-  printf '%s\n' "$previous" >"$state_dir/current-image"
+  write_state "$state_dir/previous-image" "$previous"
+  write_state "$state_dir/current-image" "$previous"
   rm -f "$state_dir/pending-operation"
   echo "PASS: initialized known-good release $previous"
   exit 0
@@ -47,6 +64,7 @@ fi
 candidate="$1"
 valid_digest "$candidate" || { echo "ERROR: mutable tags and non-GHCR coordinates are rejected" >&2; exit 2; }
 
+mkdir -p "$state_dir"
 test -f "$state_dir/current-image" || { echo "ERROR: release state is not initialized" >&2; exit 1; }
 previous="$(cat "$state_dir/current-image")"
 valid_digest "$previous" || { echo "ERROR: recorded P is not immutable" >&2; exit 1; }
@@ -82,7 +100,7 @@ if [[ "$running" != "$candidate" ]] ||
   exit 1
 fi
 
-printf '%s\n' "$candidate" >"$state_dir/current-image"
-printf '%s\n' "$previous" >"$state_dir/previous-image"
+write_state "$state_dir/previous-image" "$previous"
+write_state "$state_dir/current-image" "$candidate"
 rm -f "$state_dir/pending-operation"
 echo "PASS: deployed immutable candidate $candidate"

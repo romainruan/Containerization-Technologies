@@ -6,9 +6,19 @@ cd "$(dirname "$0")/.."
 
 state_dir="deploy/state"
 test -f "$state_dir/previous-image" || { echo "ERROR: no recorded P" >&2; exit 1; }
+test -f "$state_dir/current-image" || { echo "ERROR: no recorded current release" >&2; exit 1; }
 previous="$(cat "$state_dir/previous-image")"
+current="$(cat "$state_dir/current-image")"
 [[ "$previous" =~ ^ghcr\.io/[a-z0-9][a-z0-9._/-]*@sha256:[a-f0-9]{64}$ ]] ||
   { echo "ERROR: P is not an immutable GHCR digest" >&2; exit 1; }
+[[ "$current" =~ ^ghcr\.io/[a-z0-9][a-z0-9._/-]*@sha256:[a-f0-9]{64}$ ]] ||
+  { echo "ERROR: current release is not an immutable GHCR digest" >&2; exit 1; }
+
+if [[ ! -e "$state_dir/pending-operation" ]]; then
+  active="$(docker inspect --format '{{.Config.Image}}' "$(docker compose -p docker-delivery ps -q delivery-api)")"
+  [[ "$active" == "$current" ]] ||
+    { echo "ERROR: running API does not match recorded current release" >&2; exit 1; }
+fi
 
 printf 'rollback_to=%s\nstarted_at_utc=%s\n' "$previous" "$(date -u +%FT%TZ)" \
   >"$state_dir/pending-operation"
@@ -22,6 +32,11 @@ revision="$(docker image inspect --format '{{index .Config.Labels "org.openconta
 EXPECTED_GIT_SHA="$revision" DELIVERY_API_IMAGE="$previous" bash scripts/smoke.sh
 EXPECTED_GIT_SHA="$revision" DELIVERY_API_IMAGE="$previous" bash scripts/regression.sh
 
-printf '%s\n' "$previous" >"$state_dir/current-image"
+active="$(docker inspect --format '{{.Config.Image}}' "$(docker compose -p docker-delivery ps -q delivery-api)")"
+[[ "$active" == "$previous" ]] || { echo "ERROR: rollback did not activate P" >&2; exit 1; }
+
+temporary="$(mktemp "$state_dir/.current-image.XXXXXX")"
+printf '%s\n' "$previous" >"$temporary"
+mv -f "$temporary" "$state_dir/current-image"
 rm -f "$state_dir/pending-operation"
 echo "PASS: rollback activated $previous"

@@ -26,7 +26,11 @@ LABEL org.opencontainers.image.version="${APP_VERSION}" \
 
 ENV GIT_SHA="${GIT_SHA}" \
     APP_VERSION="${APP_VERSION}"
-RUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 app
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 app \
+    && useradd --uid 10001 --gid 10001 app
 
 COPY --from=builder /install /usr/local
 WORKDIR /app

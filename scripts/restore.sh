@@ -40,10 +40,10 @@ docker run -d --name "$container" \
   --network none \
   --memory 512m --cpus 1 --pids-limit 200 \
   --volume "$volume:/var/lib/postgresql/data" \
-  --volume td03-db-secret:/run/secrets:ro \
+  --volume docker-delivery_course-secret:/run/secrets:ro \
   --env POSTGRES_DB=delivery \
   --env POSTGRES_USER=delivery \
-  --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
+  --env POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password.txt \
   "$POSTGRES_IMAGE" >/dev/null
 
 until docker exec "$container" pg_isready -h 127.0.0.1 -U delivery -d delivery >/dev/null 2>&1; do
