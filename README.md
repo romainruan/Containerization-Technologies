@@ -2,9 +2,11 @@
 
 Application code, tests and version locks are supplied inputs. This checkout
 contains the Docker delivery work for TD1–TD5 and the TD6 release runbooks.
-TD6 production promotion is not complete: a final candidate built from an
-instructor-approved fixed base, independent approval naming D and P, live
-deployment checks, and a verified rollback are still pending. See
+TD6 production promotion is blocked: the pinned-base scan in
+[the latest CI run](https://github.com/romainruan/Containerization-Technologies/actions/runs/45813451611)
+found fixed High/Critical findings. An instructor-approved fixed base,
+independent approval naming D and P, live deployment checks, and a verified
+rollback are still pending. See
 `evidence/TD06/OBSERVATIONS.md` for the current gate status.
 
 ## Start

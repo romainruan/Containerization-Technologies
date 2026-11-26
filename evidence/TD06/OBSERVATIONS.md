@@ -29,12 +29,19 @@ never run or deployed; it has since been removed from the local Docker image
 store. The temporary Docker login was cleared and the added `read:packages`
 scope was removed.
 
+## Current pinned-base run
+
+Run
+[45813451611](https://github.com/romainruan/Containerization-Technologies/actions/runs/45813451611)
+for source `b2b63069d38e204318955187474f4bb714671011` passed validation and
+build/publish, then failed the fixed High/Critical scan. Artifact upload was
+skipped. No scan-passing release artifact exists for this source.
+
 ## Still blocked
 
 No instructor-approved replacement base digest has been provided, so a
 compliant candidate and its TD05 scan are still needed. `APPROVAL.md` records
 BLOCKED; an authorized reviewer must approve the exact new D and name P as the
-rollback target. The Dockerfile correction to restore the pinned base is local
-and not yet committed or pushed. No deployment, smoke/regression promotion
-check, safe-regression test, or rollback has been performed. Do not substitute
-expected outputs for actual evidence.
+rollback target. The local service remains on P, and no deployment,
+smoke/regression promotion check, safe-regression test, or rollback has been
+performed. Do not substitute expected outputs for actual evidence.
