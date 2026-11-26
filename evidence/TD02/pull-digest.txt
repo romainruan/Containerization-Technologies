@@ -1,0 +1,4 @@
+ghcr.io/romainruan/containerization-technologies/delivery-api@sha256:a9060e3342a0f5468f02655286015e177d4fd5f711f28796a9f41ed7be284b22: Pulling from romainruan/containerization-technologies/delivery-api
+Digest: sha256:a9060e3342a0f5468f02655286015e177d4fd5f711f28796a9f41ed7be284b22
+Status: Image is up to date for ghcr.io/romainruan/containerization-technologies/delivery-api@sha256:a9060e3342a0f5468f02655286015e177d4fd5f711f28796a9f41ed7be284b22
+ghcr.io/romainruan/containerization-technologies/delivery-api@sha256:a9060e3342a0f5468f02655286015e177d4fd5f711f28796a9f41ed7be284b22

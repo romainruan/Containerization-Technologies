@@ -1,0 +1,53 @@
+The push refers to repository [ghcr.io/romainruan/containerization-technologies/delivery-api]
+cb1bc1d4abc2: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+cb1bc1d4abc2: Waiting
+44136fa355b3: Waiting
+3764a9a7d1e8: Waiting
+cb1bc1d4abc2: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+cb1bc1d4abc2: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+cb1bc1d4abc2: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+cb1bc1d4abc2: Waiting
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+3764a9a7d1e8: Waiting
+06ad939ed42b: Waiting
+3764a9a7d1e8: Layer already exists
+cb1bc1d4abc2: Already exists
+44136fa355b3: Waiting
+6b37362b3da7: Waiting
+b0dc7f87bef1: Waiting
+6b37362b3da7: Layer already exists
+b0dc7f87bef1: Waiting
+06ad939ed42b: Waiting
+52596e9171cf: Waiting
+c622d8e38570: Waiting
+c927422abd8b: Waiting
+44136fa355b3: Already exists
+c622d8e38570: Waiting
+c927422abd8b: Waiting
+65db662f9c30: Waiting
+9f4e4bd88187: Waiting
+b0dc7f87bef1: Layer already exists
+06ad939ed42b: Layer already exists
+52596e9171cf: Waiting
+52596e9171cf: Layer already exists
+c622d8e38570: Layer already exists
+c927422abd8b: Layer already exists
+65db662f9c30: Waiting
+9f4e4bd88187: Waiting
+65db662f9c30: Layer already exists
+9f4e4bd88187: Layer already exists
+0da00f3276c6df7adf4daf46bafa7aed8815e880: digest: sha256:a9060e3342a0f5468f02655286015e177d4fd5f711f28796a9f41ed7be284b22 size: 856

@@ -1,0 +1,3 @@
+- Process runs: `docker top` shows the nginx master and worker processes inside the container.
+- Host binding: `docker port` shows `8080/tcp -> 127.0.0.1:8080`, so the port is only reachable from my laptop.
+- HTTP succeeds: `docker logs` shows `GET / HTTP/1.1" 200`, so nginx received a request and answered successfully.

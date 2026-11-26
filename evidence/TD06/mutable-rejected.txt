@@ -1,0 +1,3 @@
+ERROR: mutable tags and non-GHCR coordinates are rejected
+exit_code=2
+active_image_unchanged=ghcr.io/romainruan/containerization-technologies/delivery-api@sha256:a9060e3342a0f5468f02655286015e177d4fd5f711f28796a9f41ed7be284b22

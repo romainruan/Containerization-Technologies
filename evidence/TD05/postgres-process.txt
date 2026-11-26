@@ -1,0 +1,7 @@
+USER                PID                 PPID                COMMAND
+70                  33735               33710               postgres
+70                  33779               33735               postgres: checkpointer
+70                  33780               33735               postgres: background writer
+70                  33782               33735               postgres: walwriter
+70                  33783               33735               postgres: autovacuum launcher
+70                  33784               33735               postgres: logical replication launcher

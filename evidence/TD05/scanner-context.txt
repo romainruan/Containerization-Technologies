@@ -1,0 +1,2 @@
+captured_at_utc=2026-11-26T09:27:58Z
+scanner=aquasec/trivy:0.73.0@sha256:4bbf3824d974b70f27631005e2e6194d4d8fbd6e72c4a9e04cf521e25c5cb07f

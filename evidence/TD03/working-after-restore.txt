@@ -1,0 +1,6 @@
+ id |        name         
+----+---------------------
+  4 | td03-synthetic-row
+  5 | td03-synthetic-item
+(2 rows)
+

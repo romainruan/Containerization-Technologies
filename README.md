@@ -2,11 +2,9 @@
 
 Application code, tests and version locks are supplied inputs. This checkout
 contains the Docker delivery work for TD1–TD5 and the TD6 release runbooks.
-GitHub Actions has published candidate D for source
-`5d1972a0fdf0bde9fce976f039980a9dc07ec743`
-([successful run](https://github.com/romainruan/Containerization-Technologies/actions/runs/45808168314)).
-TD6 production promotion is not complete: independent approval naming D and P,
-live deployment checks, and a verified rollback are still pending. See
+TD6 production promotion is not complete: a final candidate built from an
+instructor-approved fixed base, independent approval naming D and P, live
+deployment checks, and a verified rollback are still pending. See
 `evidence/TD06/OBSERVATIONS.md` for the current gate status.
 
 ## Start
@@ -19,11 +17,11 @@ merely to bypass a failure.
 
 ## What you complete
 
-- TD1–TD5: definitions and runtime checks are implemented. Their local
-  observations are under the Git-ignored `evidence/` folder; submit those files
-  through the course's required hand-in method.
-- TD6: the workflow has published and scanned candidate D; approval,
-  deployment, regression and rollback evidence remain incomplete.
+- TD1–TD5: definitions and runtime checks are implemented; their observations
+  are kept under `evidence/`.
+- TD6: workflow and exact-digest deployment/rollback scripts are implemented;
+  final candidate, approval, deployment, regression and rollback evidence
+  remain incomplete.
 
 The supplied API exposes /healthz, /readyz, /version and /items. Read the app and
 tests for the request/response contract. Keep actual outputs and a plain-language

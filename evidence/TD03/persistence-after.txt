@@ -1,0 +1,12 @@
+== IDs des conteneurs APRES
+/postgres 3deace570baa0b761b6aaafbaf6fe4296b90789ffca2292648118353328bd801
+/delivery-api 175a1cd5b7d04df71c31590ad867c684440023faabc04b1498f77709ce9f61cb
+== Ligne SQL
+ id |        name         |          created_at           
+----+---------------------+-------------------------------
+  4 | td03-synthetic-row  | 2026-11-03 14:56:52.675999+00
+  5 | td03-synthetic-item | 2026-11-03 14:56:53.167807+00
+(2 rows)
+
+== Item API
+{"created_at":"Tue, 03 Nov 2026 14:56:53 GMT","id":5,"name":"td03-synthetic-item"}

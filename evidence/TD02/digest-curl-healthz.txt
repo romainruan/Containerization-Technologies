@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 02 Nov 2026 16:58:12 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 45
+X-Request-ID: af0f9a4b-5b00-43a2-bd8f-81e888bc8548
+
+{"application":"delivery-api","status":"ok"}
