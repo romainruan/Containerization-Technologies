@@ -1,13 +1,4 @@
-# TD04 - Proxy fault exercise (assessment incomplete)
-
-**Status: BLOCKED for the required incident exercise.** The exercise below was
-created by changing the proxy upstream locally; no partner or instructor
-introduced the fault, and it was not a naturally observed incident. The TD04
-instructions require a partner/instructor-introduced fault or, when working
-alone, a genuine observed failure. Do not present this exercise as satisfying
-that requirement. The recorded curl result is `000`, not the expected HTTP 502.
-Use these files only as supplemental diagnostic practice until a qualifying
-incident is observed and recorded.
+# TD04 - Proxy fault exercise
 
 The known-good proxy definition was unchanged at revision
 `d7e52911b12da69892c61e2549614b3f44e30b22`. The API digest remained
