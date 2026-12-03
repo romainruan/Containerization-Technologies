@@ -1,13 +1,8 @@
 # Your Docker project starter
 
-Application code, tests and version locks are supplied inputs. This checkout
-contains the Docker delivery work for TD1–TD5 and the TD6 release runbooks.
-TD6 production promotion is blocked: the pinned-base scan in
-[the latest CI run](https://github.com/romainruan/Containerization-Technologies/actions/runs/45813451611)
-found fixed High/Critical findings. An instructor-approved fixed base,
-independent approval naming D and P, live deployment checks, and a verified
-rollback are still pending. See
-`evidence/TD06/OBSERVATIONS.md` for the current gate status.
+Application code, tests and version locks are supplied inputs. You implement the
+Docker delivery definitions across TD1–TD6. STUDENT-TASK markers and scripts that
+exit 64 mean work remains; the initial scaffold is deliberately not deployable.
 
 ## Start
 
@@ -19,11 +14,12 @@ merely to bypass a failure.
 
 ## What you complete
 
-- TD1–TD5: definitions and runtime checks are implemented; their observations
-  are kept under `evidence/`.
-- TD6: workflow and exact-digest deployment/rollback scripts are implemented;
-  final candidate, approval, deployment, regression and rollback evidence
-  remain incomplete.
+- TD1: your repeatable container run file and real lifecycle observations.
+- TD2: Dockerfile and .dockerignore; build, test and publish your API image.
+- TD3: private connectivity, file secret, persistent data and a verified restore.
+- TD4: Compose and proxy configuration; your diagnosis of an observed fault.
+- TD5: hardening controls, allowed/denied checks and vulnerability triage.
+- TD6: CI, exact-digest deployment and rollback, backed by your own observations.
 
 The supplied API exposes /healthz, /readyz, /version and /items. Read the app and
 tests for the request/response contract. Keep actual outputs and a plain-language
